@@ -1,65 +1,45 @@
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import profile from '../assets/profile.jpeg';
+import { links } from '../data/portfolio';
 
 export default function Hero() {
   return (
-    <section className="grid md:grid-cols-2 gap-8 items-center max-w-5xl mx-auto px-6 py-16">
-      {/* Profile Image on Mobile First */}
-      <motion.div
-        className="flex justify-center md:justify-end order-1 md:order-2"
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
-        <img
-          src={profile}
-          alt="Profile"
-          className="w-40 h-40 md:w-64 md:h-64 object-cover 
-                    shadow-lg border-4 border-gray-200 dark:border-gray-700
-                    transition-all"
-        />
-      </motion.div>
-
-      {/* Text Content Below on Mobile */}
-      <motion.div
-        className="order-2 md:order-1"
-        initial={{ x: -50, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
-        <h1 className="text-4xl md:text-5xl font-bold mb-4">Hi, I’m Naveen</h1>
-        <p className="text-lg mb-6 text-gray-700 dark:text-gray-300">
-          {/* I build fast, accessible, and beautiful web experiences using modern web technologies. */}
-          I design and build web experiences that are fast, accessible, and a joy to use.
+    <section className="relative">
+      <div className="wrap flex flex-col justify-center py-14 md:min-h-[40rem] md:py-20">
+        <div className="md:w-[52%] xl:w-1/2">
+        <p className="text-lg font-medium text-muted">Naveen K, Senior Software Engineer</p>
+        <h1 className="mt-4 max-w-[13ch] text-5xl leading-[0.98] sm:text-6xl lg:text-7xl">
+          I build backends that move money reliably.
+        </h1>
+        <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-muted">
+          5+ years building REST APIs, microservices and financial applications with Java, Spring
+          Boot and Node.js. Based in Madurai, India.
         </p>
-
-        <div className="flex gap-4">
-          <a
-            href="https://www.linkedin.com/in/naveen-k-84a804238/"
-            className="inline-block px-6 py-3
-                      bg-black text-white 
-                      dark:bg-white dark:text-black
-                      border border-slate-200 
-                      rounded-lg shadow-md
-                      hover:scale-105 transition-transform"
-            target="_blank"
-          >
-            View LinkedIn
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/#contact" className="btn-solid">
+            Get in touch
+          </Link>
+          <Link to="/projects" className="btn-outline">
+            See projects
+          </Link>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-x-7">
+          <a href={links.linkedin} target="_blank" rel="noreferrer" className="text-link">
+            <FaLinkedin aria-hidden="true" /> LinkedIn
           </a>
-
-          <a
-            href="https://github.com/Naveen3873"
-            className="inline-block px-6 py-3 
-                      border border-slate-200 
-                      text-black dark:text-white
-                      rounded-lg shadow-md
-                      hover:scale-105 transition-transform"
-            target="_blank"
-          >
-            View GitHub
+          <a href={links.github} target="_blank" rel="noreferrer" className="text-link">
+            <FaGithub aria-hidden="true" /> GitHub
           </a>
         </div>
-      </motion.div>
+        </div>
+      </div>
+
+      <img
+        src={profile}
+        alt="Naveen K in a grey blazer"
+        className="aspect-[4/5] w-full object-cover object-[53%_50%] grayscale sm:aspect-[5/4] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:h-full md:w-[42.5%]"
+      />
     </section>
   );
 }

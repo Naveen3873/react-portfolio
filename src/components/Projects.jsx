@@ -1,20 +1,21 @@
+import { Link } from 'react-router-dom';
+import { FiArrowRight } from 'react-icons/fi';
 import ProjectCard from './ProjectCard';
-// import p1 from '../assets/project-1.png'
+import { projects } from '../data/portfolio';
 
-const sample = [
-  // { title: 'Project A', description: 'Short summary', image: p1, github: 'https://github.com/your/repo', demo: 'https://your-demo.com' },
-  // { title: 'Project B', description: 'Short summary', image: p1, github: 'https://github.com/your/repo' }
-];
-
-export default function Projects({ showAll }) {
-  const list = showAll ? sample.concat(sample) : sample;
+export default function Projects() {
   return (
-    <section id="projects" className="max-w-5xl mx-auto px-6 py-16">
-      <h2 className="text-2xl font-semibold mb-6">Projects</h2>
-      <div className="grid md:grid-cols-2 gap-6">
-        {list.map((p) => (
-          <ProjectCard key={p.title} project={p} />
-        ))}
+    <section id="projects" className="bg-panel">
+      <div className="section">
+        <h2 className="section-title">Selected projects</h2>
+        <div className="mt-10">
+          {projects.slice(0, 3).map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
+        <Link to="/projects" className="text-link">
+          All projects in detail <FiArrowRight aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

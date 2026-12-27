@@ -1,14 +1,104 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    color-scheme: light;
+    --ground: 255 255 255;
+    --panel: 244 243 241;
+    --ink: 20 17 16;
+    --muted: 92 86 83;
+    --line: 217 213 209;
+    --accent: 255 74 28;
+    --accent-text: 190 45 8;
+  }
 
-html, body, #root {
-  height: 100%;
-  font-family: 'Open Sans', 'Montserrat', sans-serif;
+  .dark {
+    color-scheme: dark;
+    --ground: 18 14 12;
+    --panel: 30 25 22;
+    --ink: 247 243 240;
+    --muted: 178 168 162;
+    --line: 62 54 49;
+    --accent: 255 90 46;
+    --accent-text: 255 128 92;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-extrabold;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--accent-text));
+    outline-offset: 3px;
+  }
 }
 
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+  }
 
-/* Some small helpers */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .section {
+    @apply wrap py-16 md:py-24;
+  }
+
+  .section-title {
+    @apply text-4xl leading-none md:text-5xl;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 px-6 font-semibold transition-colors;
+  }
+
+  .btn-solid {
+    @apply btn bg-ink text-ground hover:bg-accent hover:text-[#141110];
+  }
+
+  .btn-outline {
+    @apply btn border border-ink hover:bg-ink hover:text-ground;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-[44px] items-center gap-2 font-semibold underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-text;
+  }
+
+  .field {
+    @apply mt-2 block w-full border border-muted bg-ground px-4 py-3 text-base text-ink;
+  }
+
+  .bar {
+    transform-origin: left;
+    animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bar {
+    animation: none;
+  }
+}

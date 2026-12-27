@@ -1,20 +1,21 @@
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, detailed = false }) {
+  const Title = detailed ? 'h2' : 'h3';
   return (
-    <article className="border rounded-lg overflow-hidden hover:shadow-2xl transition-shadow">
-      <img src={project.image} alt={project.title} className="w-full h-48 object-cover" />
-      <div className="p-4">
-        <h3 className="text-lg font-semibold">{project.title}</h3>
-        <p className="text-sm mt-2">{project.description}</p>
-        <div className="mt-4 flex gap-3">
-          <a href={project.github} target="_blank" rel="noreferrer" className="text-sm underline">
-            Code
-          </a>
-          {project.demo && (
-            <a href={project.demo} target="_blank" rel="noreferrer" className="text-sm underline">
-              Live
-            </a>
-          )}
-        </div>
+    <article className="grid gap-5 border-t border-line py-10 md:grid-cols-[1fr_1.7fr] md:gap-12">
+      <div>
+        <Title className="text-3xl leading-tight">{project.title}</Title>
+        <p className="mt-1 text-muted">{project.kind}</p>
+      </div>
+      <div>
+        <p className="text-lg leading-relaxed">{project.summary}</p>
+        {detailed && (
+          <ul className="mt-5 list-disc space-y-3 pl-5 leading-relaxed marker:text-accent">
+            {project.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
+        <p className="mt-5 font-medium text-accent-text">{project.tech.join(', ')}</p>
       </div>
     </article>
   );

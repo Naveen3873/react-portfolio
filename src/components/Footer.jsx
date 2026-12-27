@@ -1,8 +1,9 @@
 export default function Footer() {
   return (
-    <footer className="py-6 border-t border-slate-200 dark:border-slate-800 mt-12">
-      <div className="container mx-auto px-6 text-center">
-        <p>© {new Date().getFullYear()} Naveen K. All rights reserved.</p>
+    <footer className="bg-[#141110] py-8 text-[#c9beb8]">
+      <div className="wrap flex flex-wrap justify-between gap-3">
+        <p>© {new Date().getFullYear()} Naveen K</p>
+        <p>Madurai, Tamil Nadu, India</p>
       </div>
     </footer>
   );
