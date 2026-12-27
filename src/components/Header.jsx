@@ -1,87 +1,90 @@
-import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
+
+const navItems = [
+  { to: '/#experience', label: 'Experience' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/#skills', label: 'Skills' },
+  { to: '/#contact', label: 'Contact' },
+];
+
+const iconButton = 'grid h-11 w-11 place-items-center hover:text-accent-text';
 
 export default function Header() {
-  const [dark, setDark] = useState(() =>
-    document.documentElement.classList.contains('dark')
-  );
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    if (dark) document.documentElement.classList.add('dark');
-    else document.documentElement.classList.remove('dark');
-  }, [dark]);
+  function toggleTheme() {
+    const next = !dark;
+    document.documentElement.classList.toggle('dark', next);
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light');
+    } catch {
+      // Storage can be blocked; the theme still changes for this visit.
+    }
+    setDark(next);
+  }
 
   return (
-    <header className="sticky top-0 z-50 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-      <div className="container mx-auto px-6 py-3 flex items-center justify-between">
-        {/* Logo */}
-        <Link to="/" className="font-semibold text-lg">
+    <header className="sticky top-0 z-50 border-b border-line bg-ground">
+      <div className="wrap flex h-16 items-center justify-between">
+        <Link
+          to="/"
+          onClick={() => setOpen(false)}
+          className="font-display text-2xl font-extrabold"
+        >
           Naveen K
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-4">
-          <Link
-            to="/"
-            className={`${location.pathname === '/' ? 'underline' : ''}`}
-          >
-            Home
-          </Link>
-          <Link
-            to="/projects"
-            className={`${location.pathname === '/projects' ? 'underline' : ''}`}
-          >
-            Projects
-          </Link>
+        <div className="flex items-center gap-1 md:gap-6">
+          <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+            {navItems.map((item) => (
+              <Link key={item.to} to={item.to} className="py-3 font-medium hover:text-accent-text">
+                {item.label}
+              </Link>
+            ))}
+          </nav>
           <button
-            onClick={() => setDark((d) => !d)}
-            aria-label="Toggle dark mode"
-            className="p-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className={iconButton}
           >
-            {dark ? '☀️' : '🌙'}
+            {dark ? <FiSun size={20} /> : <FiMoon size={20} />}
           </button>
-        </nav>
-
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setMobileOpen((o) => !o)}
-          className="md:hidden p-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800"
-        >
-          {mobileOpen ? '✖️' : '☰'}
-        </button>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            className={`${iconButton} md:hidden`}
+          >
+            {open ? <FiX size={24} /> : <FiMenu size={24} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Sidebar */}
-      {mobileOpen && (
-        <div className="md:hidden fixed inset-0 bg-black/40 z-40">
-          <div className="absolute top-0 right-0 w-64 h-full bg-white dark:bg-slate-900 shadow-lg flex flex-col p-6">
-            <Link
-              to="/"
-              onClick={() => setMobileOpen(false)}
-              className={`mb-4 ${location.pathname === '/' ? 'underline' : ''}`}
-            >
-              Home
-            </Link>
-            <Link
-              to="/projects"
-              onClick={() => setMobileOpen(false)}
-              className={`mb-4 ${location.pathname === '/projects' ? 'underline' : ''}`}
-            >
-              Projects
-            </Link>
-            <button
-              onClick={() => {
-                setDark((d) => !d);
-                setMobileOpen(false);
-              }}
-              className="mt-auto p-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800"
-            >
-              {dark ? '☀️ Light Mode' : '🌙 Dark Mode'}
-            </button>
+      {open && (
+        <nav
+          id="mobile-nav"
+          aria-label="Main"
+          className="absolute inset-x-0 top-full border-b border-line bg-ground md:hidden"
+        >
+          <div className="wrap flex flex-col py-3">
+            {navItems.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className="py-3 font-display text-3xl font-extrabold"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

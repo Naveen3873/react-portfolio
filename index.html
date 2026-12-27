@@ -1,24 +1,41 @@
 <!doctype html>
-<html lang="en" class="light">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Naveen K — Full-stack developer. Portfolio showcasing projects, skills, and contact." />
-
-
-<!-- Open Graph -->
-<meta property="og:title" content="Naveen K — Portfolio" />
-<meta property="og:description" content="Full-stack developer. Projects, skills, and contact." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://yourdomain.com" />
-<meta property="og:image" content="/profile-og.png" />
-
-
-<title>Naveen K — Portfolio</title>
-<link rel="icon" href="/favicon.ico" />
-</head>
-<body>
-<div id="root"></div>
-<script type="module" src="/src/main.jsx"></script>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Naveen K — Senior Software Engineer</title>
+    <meta
+      name="description"
+      content="Naveen K is a senior software engineer building backend systems, REST APIs and financial applications with Java, Spring Boot, Node.js, Kafka and AWS."
+    />
+    <meta property="og:title" content="Naveen K — Senior Software Engineer" />
+    <meta
+      property="og:description"
+      content="Backend systems, REST APIs and financial applications with Java, Spring Boot, Node.js, Kafka and AWS."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://naveen3873.github.io/react-portfolio/" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap"
+    />
+    <script>
+      // Set the theme before first paint so the page never flashes the wrong one.
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch (e) {}
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
